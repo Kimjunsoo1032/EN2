@@ -7,6 +7,10 @@ public class GameManager : MonoBehaviour
     private Explosion explosionPrefab_;
     private Camera mainCamera_;
     [SerializeField]
+    private GameObject reticlePrefab_;
+    [SerializeField]
+    private Missile missilePrefab_;
+    [SerializeField]
     private Meteor meteorPrefab_;
     [SerializeField, Header("MeteorSpawner")]
     private BoxCollider2D ground_;
@@ -54,21 +58,27 @@ public class GameManager : MonoBehaviour
         }
         ResetLife();
     }
-    private void GenerateExplosion()
+    private void GenerateMissle()
     {
         Vector3 clickPosition = mainCamera_.ScreenToWorldPoint(Input.mousePosition);
         clickPosition.z = 0;
 
-        Explosion explosion = Instantiate(
-            explosionPrefab_,
-            clickPosition,
-            Quaternion.identity
-            );
+        //Explosion explosion = Instantiate(
+        //    explosionPrefab_,
+        //    clickPosition,
+        //    Quaternion.identity
+        //    );
+        GameObject reticle = Instantiate(
+            reticlePrefab_, clickPosition, Quaternion.identity);
+        Vector3 launchPosition = new Vector3(0, -3, 0);
+        Missile missile = Instantiate(
+            missilePrefab_, launchPosition, Quaternion.identity);
+        missile.Setup(reticle);
     }
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetMouseButtonDown(0)) { GenerateExplosion(); }
+        if (Input.GetMouseButtonDown(0)) { GenerateMissle(); }
         UpdateMeteorTimer();
     }
     private void UpdateMeteorTimer()
