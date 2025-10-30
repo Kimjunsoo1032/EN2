@@ -169,6 +169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fallSpeedMin_: 1
   fallSpeedMax_: 3
+  scoreEffectPrefab_: {fileID: 9200106841630872381, guid: 390f0dbb1d3e1714bb8a86d9f138da3d, type: 3}
 --- !u!198 &7162285575573798497
 ParticleSystem:
   m_ObjectHideFlags: 0

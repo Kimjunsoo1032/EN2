@@ -1,2 +1,12 @@
 fileFormatVersion: 2
 guid: 66f8541f3121b3b47bfbb82aa73322e7
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - scoreEffectPrefab_: {fileID: 9200106841630872381, guid: 390f0dbb1d3e1714bb8a86d9f138da3d, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

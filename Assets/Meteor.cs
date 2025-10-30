@@ -47,13 +47,24 @@ public class Meteor : MonoBehaviour
             Fall();
         }
     }
+    [SerializeField] ScoreEffect scoreEffectPrefab_;
     private void Explosion()
     {
-        gameManager_.AddScore(100);
+        int score = 100;
+        ScoreEffect scoreEffect = Instantiate(
+            scoreEffectPrefab_,
+            transform.position,
+            Quaternion.identity
+            );
+        scoreEffect.SetScore(score);
+
+        gameManager_.AddScore(score);
+
         Instantiate(explosionPrefab_, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
-    private void Fall() {
+    private void Fall()
+    {
         gameManager_.Damage(1);
         Destroy(gameObject);
     }

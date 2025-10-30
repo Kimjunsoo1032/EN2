@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 4218782283363091664}
   - component: {fileID: 8284215879719299542}
   - component: {fileID: -536741279563292369}
-  - component: {fileID: -5077817588459836063}
   - component: {fileID: -933004371133061109}
   m_Layer: 0
   m_Name: Explosion
@@ -102,23 +101,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8c47468cb18c6249a719490c58829ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &-5077817588459836063
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2865895904297166987}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed3416c4a527a504baf3cbd8638fa6d0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  explosionPrefab_: {fileID: -536741279563292369}
-  meteorPrefab_: {fileID: 8767530566550547080, guid: babaa5cfb30314a4d8b1af52496c08f2, type: 3}
-  ground_: {fileID: 0}
-  meteorInterval_: 1
-  spawnPositions_: []
 --- !u!58 &-933004371133061109
 CircleCollider2D:
   m_ObjectHideFlags: 0
