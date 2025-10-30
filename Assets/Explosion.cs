@@ -16,4 +16,5 @@ public class Explosion : MonoBehaviour
         Destroy(gameObject);
 
     }
+    public int chainNum = 0;
 }

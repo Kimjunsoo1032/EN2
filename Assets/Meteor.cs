@@ -38,9 +38,11 @@ public class Meteor : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.gameObject.CompareTag("Explosion"))
+        Explosion explosion;
+        if (collision.gameObject.CompareTag("Explosion") &&
+                collision.TryGetComponent(out explosion))
         {
-            Explosion();
+            Explosion(explosion);
         }
         if (collision.gameObject.CompareTag("Ground"))
         {
@@ -48,21 +50,21 @@ public class Meteor : MonoBehaviour
         }
     }
     [SerializeField] ScoreEffect scoreEffectPrefab_;
-    private void Explosion()
-    {
-        int score = 100;
-        ScoreEffect scoreEffect = Instantiate(
-            scoreEffectPrefab_,
-            transform.position,
-            Quaternion.identity
-            );
-        scoreEffect.SetScore(score);
+    //private void Explosion()
+    //{
+    //    int score = 100;
+    //    ScoreEffect scoreEffect = Instantiate(
+    //        scoreEffectPrefab_,
+    //        transform.position,
+    //        Quaternion.identity
+    //        );
+    //    scoreEffect.SetScore(score);
 
-        gameManager_.AddScore(score);
+    //    gameManager_.AddScore(score);
 
-        Instantiate(explosionPrefab_, transform.position, Quaternion.identity);
-        Destroy(gameObject);
-    }
+    //    Instantiate(explosionPrefab_, transform.position, Quaternion.identity);
+    //    Destroy(gameObject);
+    //}
     private void Fall()
     {
         gameManager_.Damage(1);
@@ -74,4 +76,24 @@ public class Meteor : MonoBehaviour
     {
 
     }
+    private void Explosion(Explosion otherExplosion)
+    {
+        int chainNum = otherExplosion.chainNum + 1;
+        int score = chainNum * 100;
+        gameManager_.AddScore(score);
+        Explosion explosion = Instantiate(
+            explosionPrefab_,
+            transform.position,
+            Quaternion.identity
+            );
+        ScoreEffect scoreEffect = Instantiate(
+    scoreEffectPrefab_,
+    transform.position,
+    Quaternion.identity
+    );
+        scoreEffect.SetScore(score);
+        explosion.chainNum = chainNum;
+        Destroy(gameObject);
+    }
+
 }
