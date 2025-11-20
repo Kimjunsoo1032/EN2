@@ -168,6 +168,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   speed_: 3
   giganticExplosionPrefab_: {fileID: -536741279563292369, guid: 0585ae6296f59184a88fbc8868b9bd00, type: 3}
+  giganticBombPrefab: {fileID: 5072026515508560608}
+  moveDir: {x: 1, y: 0}
+  moveSpeed: 3
+  margin: 0.5
 --- !u!1 &8446243070220183882
 GameObject:
   m_ObjectHideFlags: 0
